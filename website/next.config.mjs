@@ -1,7 +1,7 @@
 import { createMDX } from "fumadocs-mdx/next";
 
 const withMDX = createMDX();
-const basePath = process.env.DOCS_BASE_PATH ?? "/born2beroot";
+const basePath = process.env.DOCS_BASE_PATH ?? "/server-hardening";
 
 /** @type {import('next').NextConfig} */
 const config = {
