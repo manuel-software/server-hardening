@@ -31,48 +31,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>/*DEMO_CSS*/</style>
 <style>
-  :root { --bg: #f4f4f1; --fg: #0a0a0b; --muted: #ebebe6; --muted-fg: #55555e; --faint: #696970; --border: #dcdcd6; --accent: #1d3fd8; --err: #b3261e; --ok: #1b7a3a;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --sans: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; color-scheme: light dark; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0a0a0b; --fg: #f2f2f0; --muted: #141417; --muted-fg: #a1a1a8; --faint: #85858d; --border: #222226; --accent: #7b93ff; --err: #ff8a80; --ok: #6fd38f; } }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--sans); font-variant-ligatures: none; }
-  header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
-  .mark { font: 600 15px var(--mono); white-space: nowrap; } .mark b { color: var(--accent); font-weight: 600; } .mark .path { color: var(--muted-fg); font-weight: 400; }
+  body { font-variant-ligatures: none; }
+  header { position: static; }
   nav.top { display: flex; gap: 6px; margin-left: auto; }
-  button, .btn { font: 13px var(--mono); color: var(--fg); background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
-  button:hover, .btn:hover { border-color: var(--fg); } button:disabled { opacity: .5; cursor: default; }
+  button, .btn { padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; }
   main { max-width: 1100px; margin: 0 auto; padding: 16px 16px 40px; display: grid; gap: 16px; }
   h1 { font: 600 clamp(24px, 6vw, 36px)/1.1 var(--mono); letter-spacing: -0.02em; margin: 4px 0 0; }
   .lead { color: var(--muted-fg); margin: 0; max-width: 62ch; }
-  input[type=text], input[type=password] { font: 16px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; width: 100%; }
+  input[type=text], input[type=password] { font: 16px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--input); border-radius: var(--radius); padding: 10px 12px; width: 100%; }
   input:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
   input[type=range] { accent-color: var(--accent); width: 100%; min-height: 32px; }
   input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); }
-  .card { border: 1px solid var(--border); border-radius: 8px; padding: 16px; background: var(--muted); display: grid; gap: 12px; }
+  .card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; background: var(--muted); display: grid; gap: 12px; }
   h2 { font: 600 18px var(--mono); margin: 0; } .card > p { margin: 0; color: var(--muted-fg); }
   .fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-  .fields label { display: grid; gap: 4px; font: 12px var(--mono); color: var(--muted-fg); }
-  .check { display: flex; gap: 8px; align-items: center; font: 13px var(--mono); }
+  .fields label { display: grid; gap: 4px; font: var(--text-meta) var(--mono); color: var(--muted-fg); }
+  .check { display: flex; gap: 8px; align-items: center; font: var(--text-ui) var(--mono); }
   .checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   #rules { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 14px var(--mono); }
   #rules li { display: flex; gap: 10px; } #rules b { width: 1.2em; text-align: center; }
-  #rules .ok b { color: var(--ok); } #rules .bad b { color: var(--err); } #rules .skip { color: var(--faint); }
-  #pw-verdict { font: 600 15px var(--mono); margin: 0; } #pw-verdict.ok { color: var(--ok); } #pw-verdict.bad { color: var(--err); }
-  #dates { font: 12px var(--mono); color: var(--muted-fg); }
+  #rules .ok, #rules .bad { color: inherit; } #rules .ok b { color: var(--ok); } #rules .bad b { color: var(--err); } #rules .skip { color: var(--faint); }
+  #pw-verdict { font: 600 var(--text-body) var(--mono); margin: 0; }
+  #dates { font: var(--text-meta) var(--mono); color: var(--muted-fg); }
   #machine { display: grid; gap: 8px 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-  #machine label { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font: 12px var(--mono); color: var(--muted-fg); }
+  #machine label { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; font: var(--text-meta) var(--mono); color: var(--muted-fg); }
   #machine input { grid-column: 1 / -1; } #machine output { color: var(--fg); }
-  #wall { font: 13px/1.6 var(--mono); background: #0a0a0b; color: #e8e8e3; border-radius: 6px; padding: 12px 14px; margin: 0; white-space: pre-wrap; word-break: break-word; tab-size: 4; }
-  #clock { font: 12px var(--mono); color: var(--muted-fg); }
-  #commands { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: 12px var(--mono); }
+  /* The broadcast reads as a terminal: dark in both modes (primary is near-black in light mode, the page itself in dark mode). */
+  #wall { font: var(--text-ui)/1.6 var(--mono); background: var(--primary); color: var(--primary-foreground); border-radius: var(--radius); padding: 12px 14px; margin: 0; white-space: pre-wrap; word-break: break-word; tab-size: 4; }
+  @media (prefers-color-scheme: dark) { :root:not(.light) #wall { background: var(--background); color: var(--foreground); } }
+  :root.dark #wall { background: var(--background); color: var(--foreground); }
+  #clock { font: var(--text-meta) var(--mono); color: var(--muted-fg); }
+  #commands { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font: var(--text-meta) var(--mono); }
   #commands li { display: grid; gap: 2px; } #commands code { color: var(--muted-fg); word-break: break-word; }
-  details summary { cursor: pointer; font: 13px var(--mono); }
-  footer { display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--border); font: 12px var(--mono); color: var(--muted-fg); }
-  footer a { color: inherit; }
+  details summary { cursor: pointer; font: var(--text-ui) var(--mono); }
   @media (min-width: 960px) { .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; } }
-  /* iOS zooms into any focused field under 16px and the page stays zoomed: keep fields at 16px on touch screens. */
-  @media (pointer: coarse) { input, select, textarea { font-size: max(16px, 1em); } }
 </style>
 </head>
 <body>
